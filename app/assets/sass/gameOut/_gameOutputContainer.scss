@@ -1,0 +1,17 @@
+#game-output-container {
+  background-image: url(/images/room.png);
+  background-size: 602px auto;
+  background-repeat: no-repeat;
+  position: relative;
+  left: 500px;
+  width: 602px;
+  height: 642px;
+
+  #game-output {
+    position: absolute;
+    left: 61px;
+    top: 61px;
+    width: 480px;
+    height: 480px;
+  }
+}

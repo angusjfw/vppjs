@@ -1,0 +1,13 @@
+#vpp {
+  width: 1114px;
+  height: 642px;
+
+  #game {
+    width: 1114px;
+    height: 642px;
+
+    @import 'ui/gameUIContainer';
+    @import 'gameOut/gameOutputContainer';
+  }
+}
+

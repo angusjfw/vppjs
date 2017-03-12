@@ -1,0 +1,18 @@
+#game-ui-container {
+  margin-top: 20px;
+  background-image: url(/images/ui.png);
+  background-size: 450px 550px;
+  background-repeat: no-repeat;
+  width: 450px;
+  height: 642px;
+  float:left;
+  position: relative;
+
+  #selectedArea {
+    position: absolute;
+    bottom: 152px;
+    right: 51px;
+  }
+
+  @import 'gameUI';
+}

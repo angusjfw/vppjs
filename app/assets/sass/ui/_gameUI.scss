@@ -1,0 +1,73 @@
+#game-ui {
+  p, span {
+    color: white;
+    font-family: "Courier New", Courier, monospace, "Lucida Console", Monaco;
+    font-size: 16px;
+  }
+
+  .square {
+    width: 41px;
+    height: 41px;
+    margin: 1px;
+  }
+
+  #levelNumber {
+    position: absolute;
+    top: 16px;
+    left: 282px;
+  }
+
+  #executeButton {
+    position: absolute;
+    bottom: 96px;
+    left: 353px;
+    color: white; font-family: "Courier New", Courier, monospace, "Lucida Console", Monaco;
+    font-size: 26px;
+  }
+
+  #executeButton.stop {
+    left: 350px;
+  }
+
+  #mainLabel {
+    position: absolute;
+    top: 27px;
+    left: 50px;
+  }
+
+  #mainFunction{
+    position: absolute;
+    top: 46px;
+    left: 62px;
+  }
+
+  #functionsLabel {
+    position: absolute;
+    top: 114px;
+    left: 50px;
+  }
+
+  #gameFunctions {
+    position: absolute;
+    top: 140px;
+    left: 62px;
+  }
+
+  #instructionsLabel {
+    position: absolute;
+    bottom: 183px;
+    left: 50px;
+  }
+
+  #instructionsArea {
+    position: absolute;
+    bottom: 152px;
+    left: 62px;
+  }
+
+  #selectedLabel {
+    position: absolute;
+    bottom: 183px;
+    right: 42px;
+  }
+}
