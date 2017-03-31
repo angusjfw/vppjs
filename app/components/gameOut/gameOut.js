@@ -15,14 +15,18 @@ const objective2Sound = new Howl({ src: ['/sounds/objective2.ogg'] });
 const objective3Sound = new Howl({ src: ['/sounds/objective3.ogg'] });
 
 class GameOut {
-  constructor(startLevel, competitionLevels) {
+  constructor(options) {
     this.width = 480;
     this.height = 480;
     this.gridSize = this.width / 10;
     this.executing = false;
     this.executionDepth = 0;
-    this.currentLevel = startLevel;
-    this.competitionLevels = competitionLevels;
+
+    this.currentLevel = options.currentLevel;
+    this.setUILevel = options.setUILevel;
+    this.setUIExecuting = options.setUIExecuting;
+    this.onGameComplete = options.onGameComplete;
+
     this.renderer = new PIXI.autoDetectRenderer(this.width, this.height);
   }
 
@@ -57,7 +61,7 @@ class GameOut {
     this.nanoBot = new NanoBot(this.resources.nanoBot.texture, this.gridSize);
     this.obstacles = [];
     this.objectives = [];
-    levels[this.currentLevel].problemLayout.forEach((row, i) => {
+    levels[this.currentLevel - 1].problemLayout.forEach((row, i) => {
       row.forEach((square, j) => {
         if (square[0] === 'X') {
           this.obstacles.push(new GridObject(
@@ -81,14 +85,8 @@ class GameOut {
     this.renderer.render(this.stage);
   }
 
-  receiveTendrils(setUILevel, setUIExecuting, onGameComplete) {
-    this.setUILevel = setUILevel;
-    this.highlightInstruction = setUIExecuting;
-    this.onGameComplete = onGameComplete;
-  }
-
-  incrementLevel() {
-    const nextLevel = levels[this.currentLevel + 1] ? this.currentLevel + 1 : 0;
+  goNextLevel() {
+    const nextLevel = levels[this.currentLevel] ? this.currentLevel + 1 : 1;
     this.currentLevel = nextLevel;
     this.setUILevel(nextLevel);
   }
@@ -96,7 +94,7 @@ class GameOut {
   resetExecution() {
     this.executing = false;
     this.executionDepth = 0;
-    this.highlightInstruction(false, '', 0);
+    this.setUIExecuting(false, '', 0);
     this.setUpSprites();
     this.renderer.render(this.stage);
     this.shouldCancelExecution = false;
@@ -120,16 +118,14 @@ class GameOut {
           ) { overflowSound.play(); }
           this.resetExecution();
         } else {
-          this.incrementLevel();
-          if (this.currentLevel === this.competitionLevels) {
+          if (this.currentLevel === levels.length) {
             competitionSound.play();
-            this.onGameComplete(() => {
-              this.resetExecution();
-            });
+            this.onGameComplete();
           } else {
             completeSound.play();
-            this.resetExecution();
           }
+          this.goNextLevel();
+          this.resetExecution();
         }
       });
     }
@@ -141,7 +137,7 @@ class GameOut {
       mainCallback('Maximum execution depth exceeded');
     } else {
       async.eachOfSeries(gameFunctions[functionName], (instruction, i, cb) => {
-        this.highlightInstruction(true, functionName, i);
+        this.setUIExecuting(true, functionName, i);
         if (gameFunctions[instruction]) {
           this.executeFunction(instruction, gameFunctions, cb);
         } else {

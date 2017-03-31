@@ -4,14 +4,13 @@ import GameUI from './components/ui/gameUi';
 import GameOut from './components/gameOut/gameOut';
 import levels from './assets/json/levels.json';
 
+const startLevel = 1;
+
 class VPP extends React.Component {
   constructor(props) {
-    const startLevel = 1;
     super(props);
     this.state = {
       currentLevel: startLevel,
-      competitionLevels: levels.length,
-      gameOut: new GameOut(startLevel - 1, levels.length),
       instructions: ['UP', 'DOWN', 'LEFT', 'RIGHT', 'NOP'],
       gameFunctions: levels[startLevel - 1].gameFunctions,
       selected: 'NOP',
@@ -19,26 +18,26 @@ class VPP extends React.Component {
         executing: false,
         functionName: '',
         instructionIndex: 0
-      }
+      },
+      gameOut: new GameOut({
+        currentLevel: startLevel,
+        setUILevel: this.setLevel.bind(this),
+        setUIExecuting: this.setExecuting.bind(this),
+        onGameComplete: () => {
+          this.props.onGameComplete(levels.map((l) => l.gameFunctions));
+        }
+      })
     };
   }
 
   componentDidMount() {
     this.state.gameOut.mountAndInit(document.getElementById('game-output'));
-    this.state.gameOut.receiveTendrils(
-      this.setLevel.bind(this),
-      this.setExecuting.bind(this),
-      (cb) => { this.props.onGameComplete(
-        levels.slice(0, this.state.competitionLevels).map((level) => level.gameFunctions),
-        cb
-      ); }
-    );
   }
 
   setLevel(number) {
     const newState = Object.assign({}, this.state);
-    newState.currentLevel = number + 1;
-    newState.gameFunctions = levels[number].gameFunctions;
+    newState.currentLevel = number;
+    newState.gameFunctions = levels[number - 1].gameFunctions;
     this.setState(newState);
   }
 
@@ -67,16 +66,13 @@ class VPP extends React.Component {
           <div id="game-ui">
             <GameUI
               currentLevel={this.state.currentLevel}
-              competitionLevels={this.state.competitionLevels}
               instructions={this.state.instructions}
               gameFunctions={this.state.gameFunctions}
               selected={this.state.selected}
               executing={this.state.executing}
               selectInstruction={this.selectInstruction}
               setInstruction={this.setInstruction}
-              execute={() =>
-                this.state.gameOut.executeMain(this.state.gameFunctions)
-              }
+              execute={() => this.state.gameOut.executeMain(this.state.gameFunctions)}
               cancelExecution={this.state.gameOut.cancelExecution}
             />
           </div>

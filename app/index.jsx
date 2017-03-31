@@ -4,6 +4,6 @@ import VPP from './VPP';
 import './assets/sass/vpp.scss';
 
 render(
-  <VPP onGameComplete={() => {}} />,
+  <VPP onGameComplete={(soln) => { console.log('You Win!', soln); }} />,
   document.getElementById('vpp')
 );

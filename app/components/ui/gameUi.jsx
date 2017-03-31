@@ -24,11 +24,7 @@ class GameUI extends React.Component {
     return (
       <div>
         <div id="levelNumber">
-          <p>{
-            this.props.currentLevel > this.props.competitionLevels ?
-            `Bonus Level ${this.props.currentLevel - this.props.competitionLevels}` :
-            `Level ${this.props.currentLevel}`
-          }</p>
+          <p>{`Level ${this.props.currentLevel}`}</p>
         </div>
         <RunButton
           run={() => this.props.execute()}
