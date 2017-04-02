@@ -1,32 +1,37 @@
 import React from 'react';
 
+import levels from './assets/json/levels.json';
 import GameUI from './components/ui/gameUi';
 import GameOut from './components/gameOut/gameOut';
-import levels from './assets/json/levels.json';
+import Executor from './components/executor';
 
-const startLevel = 1;
+const currentLevel = 1;
+const instructions = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'NOP'];
+const selected = 'NOP';
 
 export default class VPP extends React.Component {
   constructor(props) {
     super(props);
+
+    const gameOut = new GameOut({
+      currentLevel,
+      setUILevel: this.setLevel.bind(this),
+      onGameComplete: () => {
+        this.props.onGameComplete(levels.map((l) => l.gameFunctions));
+      }
+    });
+
+    const executor = new Executor({
+      setUIExecuting: this.setExecuting.bind(this),
+      instructNanoBot: gameOut.instructNanoBot,
+      setUpSprites: gameOut.setUpSprites,
+      goNextLevel: gameOut.goNextLevel
+    });
+
     this.state = {
-      currentLevel: startLevel,
-      instructions: ['UP', 'DOWN', 'LEFT', 'RIGHT', 'NOP'],
-      gameFunctions: levels[startLevel - 1].gameFunctions,
-      selected: 'NOP',
-      executing: {
-        executing: false,
-        functionName: '',
-        instructionIndex: 0
-      },
-      gameOut: new GameOut({
-        currentLevel: startLevel,
-        setUILevel: this.setLevel.bind(this),
-        setUIExecuting: this.setExecuting.bind(this),
-        onGameComplete: () => {
-          this.props.onGameComplete(levels.map((l) => l.gameFunctions));
-        }
-      })
+      currentLevel, instructions, selected, gameOut, executor,
+      gameFunctions: levels[currentLevel - 1].gameFunctions,
+      executing: { executing: false, functionName: '', instructionIndex: 0 },
     };
   }
 
@@ -72,8 +77,8 @@ export default class VPP extends React.Component {
               executing={this.state.executing}
               selectInstruction={this.selectInstruction}
               setInstruction={this.setInstruction}
-              execute={() => this.state.gameOut.executor.executeMain(this.state.gameFunctions)}
-              cancelExecution={this.state.gameOut.executor.cancelExecution}
+              execute={() => this.state.executor.executeMain(this.state.gameFunctions)}
+              cancelExecution={this.state.executor.cancelExecution}
             />
           </div>
         </div>

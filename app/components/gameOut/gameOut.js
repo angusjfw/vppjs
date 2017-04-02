@@ -3,7 +3,6 @@ import async from 'async';
 import { Howl } from 'howler';
 
 import levels from '../../assets/json/levels.json';
-import Executor from './executor';
 import NanoBot from './nanoBot';
 import GridObject from './gridObject';
 
@@ -24,12 +23,6 @@ export default class GameOut {
     this.onGameComplete = options.onGameComplete;
 
     this.renderer = new PIXI.autoDetectRenderer(this.width, this.height);
-    this.executor = new Executor({
-      setUIExecuting: options.setUIExecuting,
-      instructNanoBot: this.instructNanoBot,
-      setUpSprites: this.setUpSprites,
-      goNextLevel: this.goNextLevel
-    });
   }
 
   mountAndInit(gameContainer) {
