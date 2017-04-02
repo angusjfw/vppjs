@@ -1,6 +1,6 @@
 import { Sprite } from 'pixi.js';
 
-class GridObject extends Sprite {
+export default class GridObject extends Sprite {
   constructor(square, texture, gridSize, coords) {
     super(texture);
     this.square = square;
@@ -17,6 +17,4 @@ class GridObject extends Sprite {
     );
   }
 }
-
-module.exports = GridObject;
 

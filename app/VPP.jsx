@@ -6,7 +6,7 @@ import levels from './assets/json/levels.json';
 
 const startLevel = 1;
 
-class VPP extends React.Component {
+export default class VPP extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -84,6 +84,4 @@ class VPP extends React.Component {
     );
   }
 }
-
-module.exports = VPP;
 

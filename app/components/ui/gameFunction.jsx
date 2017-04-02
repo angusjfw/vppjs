@@ -1,7 +1,7 @@
 import React from 'react';
 import Square from './square';
 
-class GameFunction extends React.Component {
+export default class GameFunction extends React.Component {
   isExecuting(name, index, inst) {
     return (
       this.props.executing.executing &&
@@ -49,6 +49,4 @@ class GameFunction extends React.Component {
     );
   }
 }
-
-module.exports = GameFunction;
 

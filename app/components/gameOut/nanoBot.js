@@ -1,6 +1,6 @@
 import { Sprite } from 'pixi.js';
 
-class NanoBot extends Sprite {
+export default class NanoBot extends Sprite {
   constructor(texture, gridSize) {
     super(texture);
     this.speed = 1;
@@ -113,6 +113,4 @@ class NanoBot extends Sprite {
     return hit;
   }
 }
-
-module.exports = NanoBot;
 

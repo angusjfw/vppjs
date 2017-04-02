@@ -1,7 +1,7 @@
 import React from 'react';
 import Square from './square';
 
-function Selected(props) {
+export default function Selected(props) {
   return (
     <div>
       <div id="selectedLabel">
@@ -17,6 +17,4 @@ function Selected(props) {
     </div>
   );
 }
-
-module.exports = Selected;
 

@@ -1,6 +1,6 @@
 import React from 'react';
 
-function Square(props) {
+export default function Square(props) {
   return (
     <img
       alt={props.instruction}
@@ -10,6 +10,4 @@ function Square(props) {
     />
   );
 }
-
-module.exports = Square;
 

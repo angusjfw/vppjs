@@ -6,7 +6,7 @@ import Instructions from './instructions';
 import Selected from './selected';
 import RunButton from './runButton';
 
-class GameUI extends React.Component {
+export default class GameUI extends React.Component {
   renderGameFunction(name, i) {
     return (
       <GameFunction
@@ -51,6 +51,4 @@ class GameUI extends React.Component {
     );
   }
 }
-
-module.exports = GameUI;
 

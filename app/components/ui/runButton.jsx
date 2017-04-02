@@ -1,6 +1,6 @@
 import React from 'react';
 
-function RunButton(props) {
+export default function RunButton(props) {
   return (
     <div id="executeButton" className={props.executing ? 'stop' : 'run'}>
       <button
@@ -13,6 +13,4 @@ function RunButton(props) {
     </div>
   );
 }
-
-module.exports = RunButton;
 

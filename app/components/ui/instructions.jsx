@@ -1,7 +1,7 @@
 import React from 'react';
 import Square from './square';
 
-function Instructions(props) {
+export default function Instructions(props) {
   return (
     <div>
       <div id="instructionsLabel">
@@ -22,6 +22,4 @@ function Instructions(props) {
     </div>
   );
 }
-
-module.exports = Instructions;
 
