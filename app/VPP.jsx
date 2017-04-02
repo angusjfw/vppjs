@@ -72,8 +72,8 @@ class VPP extends React.Component {
               executing={this.state.executing}
               selectInstruction={this.selectInstruction}
               setInstruction={this.setInstruction}
-              execute={() => this.state.gameOut.executeMain(this.state.gameFunctions)}
-              cancelExecution={this.state.gameOut.cancelExecution}
+              execute={() => this.state.gameOut.executor.executeMain(this.state.gameFunctions)}
+              cancelExecution={this.state.gameOut.executor.cancelExecution}
             />
           </div>
         </div>
