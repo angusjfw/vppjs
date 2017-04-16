@@ -1,39 +1,36 @@
 import * as PIXI from 'pixi.js';
-import async from 'async';
 import { Howl } from 'howler';
 
-import levels from '../../assets/json/levels.json';
-import NanoBot from './nanoBot';
+import Nanobot from './nanobot';
 import GridObject from './gridObject';
 
 const objective1Sound = new Howl({ src: ['/sounds/objective1.ogg'] });
 const objective2Sound = new Howl({ src: ['/sounds/objective2.ogg'] });
 const objective3Sound = new Howl({ src: ['/sounds/objective3.ogg'] });
-const completeSound = new Howl({ src: ['/sounds/complete.ogg'] });
 const competitionSound = new Howl({ src: ['/sounds/competition.ogg'] });
 
 export default class GameOut {
-  constructor(options) {
+  constructor(options, cb) {
     this.width = 480;
     this.height = 480;
     this.gridSize = this.width / 10;
 
-    this.currentLevel = options.currentLevel;
+    this.currentLevel = options.startLevel;
+    this.levels = options.levels;
+    this.container = options.container;
     this.setUILevel = options.setUILevel;
     this.onGameComplete = options.onGameComplete;
 
     this.renderer = new PIXI.autoDetectRenderer(this.width, this.height);
+    this.loadAndSetUpSprites(() => {
+      this.container.appendChild(this.renderer.view);
+      cb(this)
+    });
   }
 
-  mountAndInit(gameContainer) {
-    this.gameContainer = gameContainer;
-    this.gameContainer.appendChild(this.renderer.view);
-    this.init();
-  }
-
-  init() {
+  loadAndSetUpSprites(cb) {
     PIXI.loader
-      .add('nanoBot', '/images/nanobot.png')
+      .add('nanobot', '/images/nanobot.png')
       .add('grid', '/images/grid.png')
       .add('obstacle1', '/images/obstacles/obstacle1.png')
       .add('obstacle2', '/images/obstacles/obstacle2.png')
@@ -46,6 +43,7 @@ export default class GameOut {
       .load((loader, resources) => {
         this.resources = resources;
         this.setUpSprites();
+        if (cb) { cb(); }
       });
   }
 
@@ -53,10 +51,14 @@ export default class GameOut {
     this.gridBG = new PIXI.Sprite(this.resources.grid.texture);
     this.gridBG.width = this.width;
     this.gridBG.height = this.height;
-    this.nanoBot = new NanoBot(this.resources.nanoBot.texture, this.gridSize);
+    this.nanobot = new Nanobot({
+      texture: this.resources.nanobot.texture,
+      gridSize: this.gridSize,
+      moveSprite: this.moveNanobot
+    });
     this.obstacles = [];
     this.objectives = [];
-    levels[this.currentLevel - 1].problemLayout.forEach((row, i) => {
+    this.levels[this.currentLevel].problemLayout.forEach((row, i) => {
       row.forEach((square, j) => {
         if (square[0] === 'X') {
           this.obstacles.push(new GridObject(
@@ -74,21 +76,19 @@ export default class GameOut {
 
     this.stage = new PIXI.Container();
     this.stage.addChild(this.gridBG);
-    this.stage.addChild(this.nanoBot);
+    this.stage.addChild(this.nanobot);
     this.obstacles.map((obs) => this.stage.addChild(obs));
     this.objectives.map((obj) => this.stage.addChild(obj));
     this.renderer.render(this.stage);
   }
 
   goNextLevel = () => {
-    if (this.currentLevel === levels.length) {
+    if (this.currentLevel === this.levels.length) {
       competitionSound.play();
       this.onGameComplete();
-    } else {
-      completeSound.play();
     }
-    const nextLevel = levels[this.currentLevel] ? this.currentLevel + 1 : 1;
-    console.log(nextLevel);
+    const nextLevel = this.levels[this.currentLevel + 1] ?
+      this.currentLevel + 1 : 1;
     this.currentLevel = nextLevel;
     this.setUILevel(nextLevel);
   }
@@ -104,31 +104,23 @@ export default class GameOut {
       }
       this.stage.removeChild(objective[0]);
     }
+    return this.objectives;
   }
 
-  instructNanoBot = (instruction, cb) => {
-    this.nanoBot.setRotation(instruction);
-    const targetPosition = this.nanoBot.calculateTargetPosition(instruction);
-    this.moveNanoBot(targetPosition, (crashed) => {
-      const collected = this.nanoBot.collectObjective(this.objectives);
-      this.removeObjective(collected);
-      cb(crashed);
-    });
-  }
-
-  moveNanoBot = (targetPosition, cb) => {
-    if (this.nanoBot.hasCrashed(this.obstacles)) {
-      cb(true);
-    } else if (
-      this.nanoBot.position.x === targetPosition.x &&
-      this.nanoBot.position.y === targetPosition.y
+  moveNanobot = (targetPosition, cb) => {
+    if (
+      this.nanobot.position.x === targetPosition.x &&
+      this.nanobot.position.y === targetPosition.y
     ) {
-      cb(false);
+      cb({
+        obstacles: this.obstacles,
+        objectives: this.objectives,
+        removeObjective: this.removeObjective
+      });
     } else {
-      this.nanoBot.step(targetPosition);
+      this.nanobot.step(targetPosition);
       this.renderer.render(this.stage);
-      requestAnimationFrame(() => this.moveNanoBot(targetPosition, cb));
+      requestAnimationFrame(() => this.moveNanobot(targetPosition, cb));
     }
   }
 }
-

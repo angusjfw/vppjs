@@ -4,10 +4,10 @@ import Square from './square';
 export default class GameFunction extends React.Component {
   isExecuting(name, index, inst) {
     return (
-      this.props.executing.executing &&
-      ['UP', 'DOWN', 'LEFT', 'RIGHT'].includes(inst) &&
-      this.props.executing.functionName === name &&
-      this.props.executing.instructionIndex === index
+      this.props.instructionSet.includes(inst) &&
+      this.props.execution.executing &&
+      this.props.execution.functionName === name &&
+      this.props.execution.instructionIndex === index
     );
   }
 
@@ -28,11 +28,11 @@ export default class GameFunction extends React.Component {
       return (
         <Square
           key={i}
-          clickable={!this.props.executing.executing}
+          clickable={!this.props.execution.executing}
           instruction={this.isExecuting(this.props.name, i, inst) ?
             `${inst}_ACTIVE` : inst
           }
-          onClick={this.props.executing.executing ?
+          onClick={this.props.execution.executing ?
             () => {} : () => this.props.set(this.props.name, i)
           }
         />
@@ -49,4 +49,3 @@ export default class GameFunction extends React.Component {
     );
   }
 }
-

@@ -6,8 +6,7 @@
   "scripts": {
     "build": "NODE_ENV='production' webpack",
     "dev": "node server.js",
-    "start": "export NODE_ENV='production' && webpack && node server.js",
-    "test": "mocha \"test/**/*.js\" --compilers js:babel-core/register"
+    "start": "NODE_ENV='production' && webpack && node server.js"
   },
   "author": "",
   "dependencies": {

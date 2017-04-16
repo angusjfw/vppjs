@@ -1,12 +1,16 @@
 import { Sprite } from 'pixi.js';
 
-export default class NanoBot extends Sprite {
-  constructor(texture, gridSize) {
-    super(texture);
+import { hitTestRectangle } from './collisionHelpers';
+
+export default class Nanobot extends Sprite {
+  constructor(options) {
+    super(options.texture);
     this.speed = 1;
-    this.gridSize = gridSize;
+    this.gridSize = options.gridSize;
     this.anchor.set(0.5, 0.5);
-    this.scale.set(gridSize / 60);
+    this.scale.set(this.gridSize / 60);
+
+    this.moveSprite = options.moveSprite;
     this.setToStartPosition();
   }
 
@@ -17,6 +21,21 @@ export default class NanoBot extends Sprite {
     );
     this.rotation = Math.PI;
   }
+
+  executeInstruction = (instruction, cb) => {
+    this.setRotation(instruction);
+    const targetPosition = this.calculateTargetPosition(instruction);
+    this.moveSprite(targetPosition, (args) => {
+      if (this.hasCrashed(args.obstacles)) {
+        return cb('CRASH');
+      }
+
+      const collected = this.collectObjective(args.objectives);
+      const objectives = args.removeObjective(collected);
+
+      cb(objectives.length === 0 ? 'COMPLETE' : '');
+    });
+  };
 
   setRotation(instruction) {
     const toRadians = (deg) => (deg * Math.PI) / 180;
@@ -48,7 +67,7 @@ export default class NanoBot extends Sprite {
   isTouchingObstacle(obstacles) {
     let hit = false;
     obstacles.forEach((obs) => {
-      if (this.hitTestRectangle(obs)) { hit = true; }
+      if (hitTestRectangle(this, obs, this.gridSize / 3)) { hit = true; }
     });
     return hit;
   }
@@ -82,35 +101,8 @@ export default class NanoBot extends Sprite {
   collectObjective(objectives) {
     let found = -1;
     objectives.forEach((obj, i) => {
-      if (this.hitTestRectangle(obj)) { found = i; }
+      if (hitTestRectangle(this, obj, this.gridSize / 3)) { found = i; }
     });
     return found;
   }
-
-  hitTestRectangle(sprite) {
-    const overlap = this.gridSize / 3;
-    let hit = false;
-
-    this.centerX = this.x + (((this.anchor.x * -2) + 1) * (this.width / 2));
-    this.centerY = this.y + (((this.anchor.y * -2) + 1) * (this.height / 2));
-    sprite.centerX = sprite.x + (((sprite.anchor.x * -2) + 1) * (sprite.width / 2));
-    sprite.centerY = sprite.y + (((sprite.anchor.y * -2) + 1) * (sprite.height / 2));
-    this.halfWidth = this.width / 2;
-    this.halfHeight = this.height / 2;
-    sprite.halfWidth = sprite.width / 2;
-    sprite.halfHeight = sprite.height / 2;
-
-    const vx = this.centerX - sprite.centerX;
-    const vy = this.centerY - sprite.centerY;
-    const combinedHalfWidths = this.halfWidth + sprite.halfWidth;
-    const combinedHalfHeights = this.halfHeight + sprite.halfHeight;
-
-    if (
-      Math.abs(vx) + overlap < combinedHalfWidths &&
-      Math.abs(vy) + overlap < combinedHalfHeights
-    ) { hit = true; }
-
-    return hit;
-  }
 }
-

@@ -2,14 +2,18 @@ import async from 'async';
 import { Howl } from 'howler';
 
 const crashSound = new Howl({ src: ['/sounds/crash.ogg'] });
-const overflowSound = new Howl({ src: ['/sounds/overflow.ogg'] });
+const cancelSound = new Howl({ src: ['/sounds/cancel.ogg'] });
+const completeSound = new Howl({ src: ['/sounds/complete.ogg'] });
 
 export default class Executor {
   constructor(options) {
     this.executing = false;
     this.shouldCancelExecution = false;
     this.executionDepth = 0;
-    for (const arg in options) { this[arg] = options[arg]; }
+    this.setUIExecution = options.setUIExecution;
+    this.instructNanobot = options.instructNanobot;
+    this.resetSprites = options.resetSprites;
+    this.goNextLevel = options.goNextLevel;
   }
 
   executeMain(gameFunctions) {
@@ -22,27 +26,29 @@ export default class Executor {
   executeFunction(functionName, gameFunctions, handleExecutionEnd) {
     this.executionDepth += 1;
     if (this.executionDepth >= 100) {
-      handleExecutionEnd('Maximum execution depth exceeded');
+      handleExecutionEnd('MAX_DEPTH');
     } else {
       async.eachOfSeries(gameFunctions[functionName], (instruction, i, cb) => {
-        this.setUIExecuting(true, functionName, i);
+        if (this.shouldCancelExecution) { return cb('CANCEL'); }
+        this.setUIExecution(true, functionName, i);
         if (gameFunctions[instruction]) {
           this.executeFunction(instruction, gameFunctions, cb);
         } else {
-          this.instructNanoBot(instruction, cb);
+          this.instructNanobot(instruction, cb);
         }
       }, handleExecutionEnd);
     }
   }
 
   handleExecutionEnd = (endReason) => {
-    console.log(endReason);
-    if (endReason === 'NanoBot crashed') {
-      crashSound.play();
-    } else if (endReason === 'Execution cancelled' || endReason === 'Maximum execution depth exceeded') {
-      overflowSound.play();
-    } else {
-      this.goNextLevel();
+    switch (endReason) {
+      case 'CRASH':
+        crashSound.play(); break;
+      case 'CANCEL': case 'MAX_DEPTH':
+        cancelSound.play(); break;
+      case 'COMPLETE':
+        completeSound.play(); this.goNextLevel(); break;
+      default: break;
     }
     this.resetExecution();
   }
@@ -51,12 +57,11 @@ export default class Executor {
     this.executing = false;
     this.shouldCancelExecution = false;
     this.executionDepth = 0;
-    this.setUIExecuting(false, '', 0);
-    this.setUpSprites();
+    this.setUIExecution(false, '', 0);
+    this.resetSprites();
   }
 
   cancelExecution = () => {
     if (this.executing) { this.shouldCancelExecution = true; }
   };
 }
-
