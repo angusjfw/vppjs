@@ -1,24 +1,30 @@
+/* eslint global-require: 0, no-new: 0, */
+
 import React from 'react';
 
 import GameUI from './components/ui/gameUi';
 import GameOut from './components/gameOut/gameOut';
 import Executor from './components/executor';
-import problems from './assets/json/problems.json';
 import { uiPng, roomPng } from './assets';
 
 const startLevel = 1;
-const levels = Object.assign({}, problems);
 
 export default class VPP extends React.Component {
   constructor(props) {
     super(props);
 
+    this.startLevel = props.startLevel || startLevel;
+    this.levels = Object.assign({},
+      props.levels ? props.levels : require('./assets/json/problems.json')
+    );
+    this.onGameComplete = props.onGameComplete || (() => null);
+
     this.state = {
       gameOut: null,
       executor: null,
-      levelNumber: startLevel,
-      level: levels[startLevel],
-      selected: levels[startLevel].instructionSet[0],
+      levelNumber: this.startLevel,
+      levels: Object.assign({}, this.levels),
+      selected: this.levels[this.startLevel].instructionSet[0],
       execution: { executing: false, functionName: '', instructionIndex: 0 },
     };
   }
@@ -31,12 +37,12 @@ export default class VPP extends React.Component {
   setUpGameOutAndExecutor(gameOutContainerElement) {
     const newState = Object.assign({}, this.state);
     const gameOutOptions = {
-      startLevel,
-      levels,
+      startLevel: this.startLevel,
+      levels: this.levels,
       container: gameOutContainerElement,
       setUILevel: (n) => this.setLevel(n),
       onGameComplete: () => {
-        this.props.onGameComplete(levels.map((l) => l.gameFunctions));
+        this.onGameComplete(this.state.levels.map((l) => l.gameFunctions));
       }
     };
 
@@ -57,8 +63,7 @@ export default class VPP extends React.Component {
   setLevel(number) {
     const newState = Object.assign({}, this.state);
     newState.levelNumber = number;
-    newState.level = levels[number];
-    newState.selected = levels[number].instructionSet[0];
+    newState.selected = this.state.levels[number].instructionSet[0];
     this.setState(newState);
   }
 
@@ -70,7 +75,7 @@ export default class VPP extends React.Component {
 
   setInstruction = (funcName, position) => {
     const newState = Object.assign({}, this.state);
-    newState.level.functions[funcName][position] = this.state.selected;
+    newState.levels[this.state.levelNumber].functions[funcName][position] = this.state.selected;
     this.setState(newState);
   };
 
@@ -87,13 +92,14 @@ export default class VPP extends React.Component {
           <div id="game-ui">
             <GameUI
               levelNumber={this.state.levelNumber}
-              level={this.state.level}
+              level={this.state.levels[this.state.levelNumber]}
               selected={this.state.selected}
               execution={this.state.execution}
               selectInstruction={this.selectInstruction}
               setInstruction={this.setInstruction}
               execute={() => {
-                this.state.executor.executeMain(this.state.level.functions);
+                this.state.executor.executeMain(
+                  this.state.levels[this.state.levelNumber].functions);
               }}
               cancelExecution={() => this.state.executor.cancelExecution}
             />
