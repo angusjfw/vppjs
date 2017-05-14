@@ -1,13 +1,32 @@
+/* eslint new-cap: 0, babel/new-cap: 0 */
+
 import * as PIXI from 'pixi.js';
 import { Howl } from 'howler';
 
 import Nanobot from './nanobot';
 import GridObject from './gridObject';
 
-const objective1Sound = new Howl({ src: ['/sounds/objective1.ogg'] });
-const objective2Sound = new Howl({ src: ['/sounds/objective2.ogg'] });
-const objective3Sound = new Howl({ src: ['/sounds/objective3.ogg'] });
-const competitionSound = new Howl({ src: ['/sounds/competition.ogg'] });
+import {
+  nanobotPng,
+  gridPng,
+  obstacle1Png,
+  obstacle2Png,
+  obstacle3Png,
+  obstacle4Png,
+  objective1Png,
+  objective2Png,
+  objective3Png,
+  objective4Png,
+  objective1Ogg,
+  objective2Ogg,
+  objective3Ogg,
+  winningOgg,
+} from '../../assets';
+
+const objective1Sound = new Howl({ src: [objective1Ogg] });
+const objective2Sound = new Howl({ src: [objective2Ogg] });
+const objective3Sound = new Howl({ src: [objective3Ogg] });
+const competitionSound = new Howl({ src: [winningOgg] });
 
 export default class GameOut {
   constructor(options, cb) {
@@ -30,16 +49,16 @@ export default class GameOut {
 
   loadAndSetUpSprites(cb) {
     PIXI.loader
-      .add('nanobot', '/images/nanobot.png')
-      .add('grid', '/images/grid.png')
-      .add('obstacle1', '/images/obstacles/obstacle1.png')
-      .add('obstacle2', '/images/obstacles/obstacle2.png')
-      .add('obstacle3', '/images/obstacles/obstacle3.png')
-      .add('obstacle4', '/images/obstacles/obstacle4.png')
-      .add('objective1', '/images/objectives/objective1.png')
-      .add('objective2', '/images/objectives/objective2.png')
-      .add('objective3', '/images/objectives/objective3.png')
-      .add('objective4', '/images/objectives/objective4.png')
+      .add('nanobot', nanobotPng)
+      .add('grid', gridPng)
+      .add('obstacle1', obstacle1Png)
+      .add('obstacle2', obstacle2Png)
+      .add('obstacle3', obstacle3Png)
+      .add('obstacle4', obstacle4Png)
+      .add('objective1', objective1Png)
+      .add('objective2', objective2Png)
+      .add('objective3', objective3Png)
+      .add('objective4', objective4Png)
       .load((loader, resources) => {
         this.resources = resources;
         this.setUpSprites();

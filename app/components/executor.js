@@ -1,9 +1,11 @@
 import async from 'async';
 import { Howl } from 'howler';
 
-const crashSound = new Howl({ src: ['/sounds/crash.ogg'] });
-const cancelSound = new Howl({ src: ['/sounds/cancel.ogg'] });
-const completeSound = new Howl({ src: ['/sounds/complete.ogg'] });
+import { crashOgg, cancelOgg, completeOgg } from '../assets';
+
+const crashSound = new Howl({ src: [crashOgg] });
+const cancelSound = new Howl({ src: [cancelOgg] });
+const completeSound = new Howl({ src: [completeOgg] });
 
 export default class Executor {
   constructor(options) {

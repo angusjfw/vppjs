@@ -4,6 +4,7 @@ import GameUI from './components/ui/gameUi';
 import GameOut from './components/gameOut/gameOut';
 import Executor from './components/executor';
 import problems from './assets/json/problems.json';
+import { uiPng, roomPng } from './assets';
 
 const startLevel = 1;
 const levels = Object.assign({}, problems);
@@ -81,8 +82,8 @@ export default class VPP extends React.Component {
 
   render() {
     return (
-      <div id="game">
-        <div id="game-ui-container">
+      <div id="vppjs-game">
+        <div id="game-ui-container" style={{ backgroundImage: `url(${uiPng})` }}>
           <div id="game-ui">
             <GameUI
               levelNumber={this.state.levelNumber}
@@ -98,7 +99,7 @@ export default class VPP extends React.Component {
             />
           </div>
         </div>
-        <div id="game-output-container">
+        <div id="game-output-container" style={{ backgroundImage: `url(${roomPng})` }}>
           <div id="game-output" />
         </div>
       </div>
