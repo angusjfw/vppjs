@@ -2,8 +2,9 @@
   "name": "vppjs",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
+  "main": "export.js",
   "scripts": {
+    "export": "NODE_ENV='production' webpack --config ./webpack/webpack.export.js",
     "build": "NODE_ENV='production' webpack",
     "dev": "node server.js",
     "start": "NODE_ENV='production' && webpack && node server.js"
