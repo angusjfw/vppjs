@@ -108,18 +108,18 @@ export default class GameOut {
   }
 
   moveNanobot = (targetPosition, cb) => {
+    this.renderer.render(this.stage);
     if (
       this.nanobot.position.x === targetPosition.x &&
       this.nanobot.position.y === targetPosition.y
     ) {
-      cb({
+      setTimeout(() => cb({
         obstacles: this.obstacles,
         objectives: this.objectives,
         removeObjective: this.removeObjective
-      });
+      }), 500);
     } else {
       this.nanobot.step(targetPosition);
-      this.renderer.render(this.stage);
       requestAnimationFrame(() => this.moveNanobot(targetPosition, cb));
     }
   }
