@@ -44,17 +44,29 @@ export default class Nanobot extends Sprite {
       case 'DOWN': this.rotation = toRadians(0); break;
       case 'LEFT': this.rotation = toRadians(90); break;
       case 'RIGHT': this.rotation = toRadians(270); break;
+      case 'TURN_ANTICLOCK':
+        this.rotation = (this.rotation + toRadians(270)) % toRadians(360);
+        break;
+      case 'TURN_CLOCK':
+        this.rotation = (this.rotation + toRadians(90)) % toRadians(360);
+        break;
       default: break;
     }
   }
 
   calculateTargetPosition(instruction) {
-    const targetPosition = { x: this.position.x, y: this.position.y };
+    const toDegrees = (rad) => (rad * 180) / Math.PI;
+    let targetPosition = { x: this.position.x, y: this.position.y };
     switch (instruction) {
       case 'UP': targetPosition.y -= this.gridSize; break;
       case 'DOWN': targetPosition.y += this.gridSize; break;
       case 'LEFT': targetPosition.x -= this.gridSize; break;
       case 'RIGHT': targetPosition.x += this.gridSize; break;
+      case 'FORWARD':
+        targetPosition = this.calculateTargetPosition(
+          ['DOWN', 'LEFT', 'UP', 'RIGHT'][toDegrees(this.rotation) / 90]
+        );
+        break;
       default: break;
     }
     return targetPosition;
