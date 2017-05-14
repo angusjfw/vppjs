@@ -33,7 +33,7 @@ export default class Nanobot extends Sprite {
       const collected = this.collectObjective(args.objectives);
       const objectives = args.removeObjective(collected);
 
-      cb(objectives.length === 0 ? 'COMPLETE' : '');
+      return cb(objectives.length === 0 ? 'COMPLETE' : '');
     });
   };
 

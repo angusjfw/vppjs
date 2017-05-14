@@ -24,7 +24,7 @@ export default class GameOut {
     this.renderer = new PIXI.autoDetectRenderer(this.width, this.height);
     this.loadAndSetUpSprites(() => {
       this.container.appendChild(this.renderer.view);
-      cb(this)
+      cb(this);
     });
   }
 

@@ -31,11 +31,11 @@ export default class Executor {
       async.eachOfSeries(gameFunctions[functionName], (instruction, i, cb) => {
         if (this.shouldCancelExecution) { return cb('CANCEL'); }
         this.setUIExecution(true, functionName, i);
+
         if (gameFunctions[instruction]) {
-          this.executeFunction(instruction, gameFunctions, cb);
-        } else {
-          this.instructNanobot(instruction, cb);
+          return this.executeFunction(instruction, gameFunctions, cb);
         }
+        return this.instructNanobot(instruction, cb);
       }, handleExecutionEnd);
     }
   }
