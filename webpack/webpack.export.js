@@ -9,8 +9,10 @@ module.exports = {
   ],
 
   output: {
-    filename: 'export.js',
-    path: path.join(__dirname, '/..'),
+    filename: 'index.js',
+    path: path.join(__dirname, '/../lib'),
+    libraryTarget: 'umd',
+    library: 'VPPJS'
   },
 
   debug: false,

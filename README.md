@@ -6,7 +6,7 @@ A CEEDUniverse inspired demo game for the website.
 `npm install`
 
 ### Exporting as a node module:
-`npm run export` - builds the main file, export.js
+`npm run export` - builds the main file, lib/index.js
 
 ### Running the demo:
 `npm run start` - builds and serves /build

@@ -2,7 +2,7 @@
   "name": "vppjs",
   "version": "1.0.0",
   "description": "",
-  "main": "export.js",
+  "main": "lib/index.js",
   "scripts": {
     "export": "NODE_ENV='production' webpack --config ./webpack/webpack.export.js",
     "build": "NODE_ENV='production' webpack",
