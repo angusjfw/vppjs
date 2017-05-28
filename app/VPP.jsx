@@ -35,7 +35,6 @@ export default class VPP extends React.Component {
   }
 
   setUpGameOutAndExecutor(gameOutContainerElement) {
-    const newState = Object.assign({}, this.state);
     const gameOutOptions = {
       startLevel: this.startLevel,
       levels: this.levels,
@@ -48,22 +47,11 @@ export default class VPP extends React.Component {
 
     new GameOut(gameOutOptions, (gameOut) => {
       const executor = new Executor({
+        gameOut,
         setUIExecution: (e, f, i) => this.setExecution(e, f, i),
-        instructNanobot: (i, c) => gameOut.nanobot.executeInstruction(i, c),
-        isNanobotNearEdge: () => gameOut.nanobot.isNearEdge(gameOut.gridSize),
-        isNanobotNearObstacle: () => gameOut.nanobot.isNearObstacle(
-          gameOut.getObstacles(), gameOut.gridSize
-        ),
-        isNanobotFacingCrash: () => gameOut.nanobot.isFacingCrash(
-          gameOut.getObstacles(), gameOut.gridSize
-        ),
-        resetSprites: gameOut.setUpSprites,
-        goNextLevel: gameOut.goNextLevel
       });
 
-      newState.gameOut = gameOut;
-      newState.executor = executor;
-      this.setState(newState);
+      this.setState({ ...this.state, gameOut, executor });
     });
   }
 

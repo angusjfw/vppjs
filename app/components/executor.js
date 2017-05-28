@@ -14,13 +14,20 @@ export default class Executor {
     this.executing = false;
     this.shouldCancelExecution = false;
     this.executionDepth = 0;
+
+    this.gameOut = options.gameOut;
     this.setUIExecution = options.setUIExecution;
-    this.instructNanobot = options.instructNanobot;
-    this.isNanobotNearEdge = options.isNanobotNearEdge;
-    this.isNanobotNearObstacle = options.isNanobotNearObstacle;
-    this.isNanobotFacingCrash = options.isNanobotFacingCrash;
-    this.resetSprites = options.resetSprites;
-    this.goNextLevel = options.goNextLevel;
+
+    this.instructNanobot = (i, c) => this.gameOut.nanobot.executeInstruction(i, c);
+    this.isNanobotNearEdge = () => this.gameOut.nanobot.isNearEdge(this.gameOut.gridSize);
+    this.isNanobotNearObstacle = () => this.gameOut.nanobot.isNearObstacle(
+      this.gameOut.getObstacles(), this.gameOut.gridSize
+    );
+    this.isNanobotFacingCrash = () => this.gameOut.nanobot.isFacingCrash(
+      this.gameOut.getObstacles(), this.gameOut.gridSize
+    );
+    this.resetSprites = this.gameOut.setUpSprites;
+    this.goNextLevel = this.gameOut.goNextLevel;
   }
 
   executeMain(gameFunctions) {
