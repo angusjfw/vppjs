@@ -1,7 +1,7 @@
-import async from 'async';
 import { Howl } from 'howler';
 
 import * as ends from '../support/endingTypes';
+import { eachSync } from '../support/executionHelpers';
 import { crashOgg, cancelOgg, completeOgg } from '../assets';
 
 const crashSound = new Howl({ src: [crashOgg] });
@@ -31,14 +31,15 @@ export default class Executor {
     if (this.executionDepth >= 100) {
       handleExecutionEnd(ends.MAX_DEPTH);
     } else {
-      async.eachOfSeries(gameFunctions[functionName], (instruction, i, cb) => {
-        if (this.shouldCancelExecution) { return cb(ends.CANCEL); }
+      eachSync(gameFunctions[functionName], (instruction, i, next) => {
+        if (this.shouldCancelExecution) { return next(ends.CANCEL); }
         this.setUIExecution(true, functionName, i);
 
         if (gameFunctions[instruction]) {
-          return this.executeFunction(instruction, gameFunctions, cb);
+          return this.executeFunction(instruction, gameFunctions, next);
         }
-        return this.instructNanobot(instruction, cb);
+
+        return this.instructNanobot(instruction, next);
       }, handleExecutionEnd);
     }
   }
