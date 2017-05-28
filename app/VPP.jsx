@@ -101,7 +101,7 @@ export default class VPP extends React.Component {
                 this.state.executor.executeMain(
                   this.state.levels[this.state.levelNumber].functions);
               }}
-              cancelExecution={() => this.state.executor.cancelExecution}
+              cancelExecution={() => this.state.executor.cancelExecution()}
             />
           </div>
         </div>
