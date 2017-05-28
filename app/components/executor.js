@@ -47,7 +47,8 @@ export default class Executor {
         this.setUIExecution(true, functionName, i);
 
         if (instruction.substr(0, 4) === conditions.base) {
-          return this.evaluateCondition(instruction) ? next() : next(null, true);
+          return this.evaluateCondition(instruction) ?
+            next('', false, true) : next('', true);
         }
 
         if (gameFunctions[instruction]) {
