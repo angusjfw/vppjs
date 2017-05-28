@@ -1,6 +1,6 @@
 import { Sprite } from 'pixi.js';
 
-import { hitTestRectangle } from './collisionHelpers';
+import { hitTestRectangle } from '../../support/collisionHelpers';
 
 export default class Nanobot extends Sprite {
   constructor(options) {
