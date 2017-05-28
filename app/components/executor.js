@@ -1,6 +1,7 @@
 import async from 'async';
 import { Howl } from 'howler';
 
+import * as ends from '../support/endingTypes';
 import { crashOgg, cancelOgg, completeOgg } from '../assets';
 
 const crashSound = new Howl({ src: [crashOgg] });
@@ -28,10 +29,10 @@ export default class Executor {
   executeFunction(functionName, gameFunctions, handleExecutionEnd) {
     this.executionDepth += 1;
     if (this.executionDepth >= 100) {
-      handleExecutionEnd('MAX_DEPTH');
+      handleExecutionEnd(ends.MAX_DEPTH);
     } else {
       async.eachOfSeries(gameFunctions[functionName], (instruction, i, cb) => {
-        if (this.shouldCancelExecution) { return cb('CANCEL'); }
+        if (this.shouldCancelExecution) { return cb(ends.CANCEL); }
         this.setUIExecution(true, functionName, i);
 
         if (gameFunctions[instruction]) {
@@ -44,12 +45,14 @@ export default class Executor {
 
   handleExecutionEnd = (endReason) => {
     switch (endReason) {
-      case 'CRASH':
+      case ends.CRASH:
         crashSound.play(); break;
-      case 'CANCEL': case 'MAX_DEPTH':
+      case ends.CANCEL:
+      case ends.MAX_DEPTH:
         cancelSound.play(); break;
-      case 'COMPLETE':
-        completeSound.play(); this.goNextLevel(); break;
+      case ends.COMPLETE:
+        this.goNextLevel();
+        completeSound.play(); break;
       default: break;
     }
     this.resetExecution();

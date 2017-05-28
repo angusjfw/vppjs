@@ -1,6 +1,7 @@
 import { Sprite } from 'pixi.js';
 
 import * as insts from '../../support/instructionTypes';
+import * as ends from '../../support/endingTypes';
 import { hitTestRectangle } from '../../support/collisionHelpers';
 
 export default class Nanobot extends Sprite {
@@ -28,13 +29,13 @@ export default class Nanobot extends Sprite {
     const targetPosition = this.calculateTargetPosition(instruction);
     this.moveSprite(targetPosition, (args) => {
       if (this.hasCrashed(args.obstacles)) {
-        return cb('CRASH');
+        return cb(ends.CRASH);
       }
 
       const collected = this.collectObjective(args.objectives);
       const objectives = args.removeObjective(collected);
 
-      return cb(objectives.length === 0 ? 'COMPLETE' : '');
+      return cb(objectives.length === 0 ? ends.COMPLETE : '');
     });
   };
 
