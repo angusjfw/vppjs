@@ -1,7 +1,7 @@
 import { Howl } from 'howler';
 
 import * as ends from '../support/endingTypes';
-import * as conds from '../support/conditionTypes';
+import * as conditions from '../support/conditionTypes';
 import { eachSync } from '../support/executionHelpers';
 import { crashOgg, cancelOgg, completeOgg } from '../assets';
 
@@ -46,7 +46,7 @@ export default class Executor {
         if (this.shouldCancelExecution) { return next(ends.CANCEL); }
         this.setUIExecution(true, functionName, i);
 
-        if (instruction.substr(0, 4) === conds.base) {
+        if (instruction.substr(0, 4) === conditions.base) {
           return this.evaluateCondition(instruction) ? next() : next(null, true);
         }
 
@@ -61,11 +61,11 @@ export default class Executor {
 
   evaluateCondition(condition) {
     switch (condition.split('_')[1]) {
-      case conds.WALL:
+      case conditions.WALL:
         return this.isNanobotNearEdge();
-      case conds.OBS:
+      case conditions.OBS:
         return this.isNanobotNearObstacle();
-      case conds.FACE:
+      case conditions.FACE:
         return this.isNanobotFacingCrash();
       default:
         return true;
