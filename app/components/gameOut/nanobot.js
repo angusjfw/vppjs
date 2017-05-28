@@ -1,5 +1,6 @@
 import { Sprite } from 'pixi.js';
 
+import * as insts from '../../support/instructionTypes';
 import { hitTestRectangle } from '../../support/collisionHelpers';
 
 export default class Nanobot extends Sprite {
@@ -40,14 +41,18 @@ export default class Nanobot extends Sprite {
   setRotation(instruction) {
     const toRadians = (deg) => (deg * Math.PI) / 180;
     switch (instruction) {
-      case 'UP': this.rotation = toRadians(180); break;
-      case 'DOWN': this.rotation = toRadians(0); break;
-      case 'LEFT': this.rotation = toRadians(90); break;
-      case 'RIGHT': this.rotation = toRadians(270); break;
-      case 'TURN_ANTICLOCK':
+      case insts.UP: this.rotation = toRadians(180); break;
+      case insts.DOWN: this.rotation = toRadians(0); break;
+      case insts.LEFT: this.rotation = toRadians(90); break;
+      case insts.RIGHT: this.rotation = toRadians(270); break;
+      case insts.UP_RIGHT: this.rotation = toRadians(225); break;
+      case insts.UP_LEFT: this.rotation = toRadians(135); break;
+      case insts.DOWN_RIGHT: this.rotation = toRadians(315); break;
+      case insts.DOWN_LEFT: this.rotation = toRadians(45); break;
+      case insts.TURN_ANTICLOCK:
         this.rotation = (this.rotation + toRadians(270)) % toRadians(360);
         break;
-      case 'TURN_CLOCK':
+      case insts.TURN_CLOCK:
         this.rotation = (this.rotation + toRadians(90)) % toRadians(360);
         break;
       default: break;
@@ -58,13 +63,29 @@ export default class Nanobot extends Sprite {
     const toDegrees = (rad) => (rad * 180) / Math.PI;
     let targetPosition = { x: this.position.x, y: this.position.y };
     switch (instruction) {
-      case 'UP': targetPosition.y -= this.gridSize; break;
-      case 'DOWN': targetPosition.y += this.gridSize; break;
-      case 'LEFT': targetPosition.x -= this.gridSize; break;
-      case 'RIGHT': targetPosition.x += this.gridSize; break;
-      case 'FORWARD':
+      case insts.UP: targetPosition.y -= this.gridSize; break;
+      case insts.DOWN: targetPosition.y += this.gridSize; break;
+      case insts.LEFT: targetPosition.x -= this.gridSize; break;
+      case insts.RIGHT: targetPosition.x += this.gridSize; break;
+      case insts.UP_RIGHT:
+        targetPosition.y -= this.gridSize;
+        targetPosition.x += this.gridSize;
+        break;
+      case insts.UP_LEFT:
+        targetPosition.y -= this.gridSize;
+        targetPosition.x -= this.gridSize;
+        break;
+      case insts.DOWN_RIGHT:
+        targetPosition.y += this.gridSize;
+        targetPosition.x += this.gridSize;
+        break;
+      case insts.DOWN_LEFT:
+        targetPosition.y += this.gridSize;
+        targetPosition.x -= this.gridSize;
+        break;
+      case insts.FORWARD:
         targetPosition = this.calculateTargetPosition(
-          ['DOWN', 'LEFT', 'UP', 'RIGHT'][toDegrees(this.rotation) / 90]
+          [insts.DOWN, insts.LEFT, insts.UP, insts.RIGHT][toDegrees(this.rotation) / 90]
         );
         break;
       default: break;
