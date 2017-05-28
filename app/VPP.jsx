@@ -42,7 +42,7 @@ export default class VPP extends React.Component {
       container: gameOutContainerElement,
       setUILevel: (n) => this.setLevel(n),
       onGameComplete: () => {
-        this.onGameComplete(this.state.levels.map((l) => l.gameFunctions));
+        this.onGameComplete(Object.values(this.state.levels).map((l) => l.functions));
       }
     };
 

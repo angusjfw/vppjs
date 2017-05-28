@@ -102,7 +102,8 @@ export default class GameOut {
   }
 
   goNextLevel = () => {
-    if (this.currentLevel === this.levels.length) {
+    const maxLevel = Object.keys(this.levels).reduce((m, n) => Math.max(+m, +n));
+    if (this.currentLevel === maxLevel) {
       competitionSound.play();
       this.onGameComplete();
     }
