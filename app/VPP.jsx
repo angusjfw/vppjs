@@ -31,14 +31,16 @@ export default class VPP extends React.Component {
 
   componentDidMount() {
     const gameOutContainerElement = document.getElementById('game-output');
-    this.setUpGameOutAndExecutor(gameOutContainerElement);
+    this.setUpGameOutAndExecutor((gameOut, executor) => {
+      this.setState({ ...this.state, gameOut, executor });
+      gameOutContainerElement.appendChild(gameOut.renderer.view);
+    });
   }
 
-  setUpGameOutAndExecutor(gameOutContainerElement) {
+  setUpGameOutAndExecutor(cb) {
     const gameOutOptions = {
       startLevel: this.startLevel,
       levels: this.levels,
-      container: gameOutContainerElement,
       setUILevel: (n) => this.setLevel(n),
       onGameComplete: () => {
         this.onGameComplete(Object.values(this.state.levels).map((l) => l.functions));
@@ -51,7 +53,7 @@ export default class VPP extends React.Component {
         setUIExecution: (e, f, i) => this.setExecution(e, f, i),
       });
 
-      this.setState({ ...this.state, gameOut, executor });
+      cb(gameOut, executor);
     });
   }
 

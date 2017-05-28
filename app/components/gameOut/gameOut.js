@@ -7,20 +7,10 @@ import Nanobot from './nanobot';
 import GridObject from './gridObject';
 
 import {
-  nanobotPng,
-  gridPng,
-  obstacle1Png,
-  obstacle2Png,
-  obstacle3Png,
-  obstacle4Png,
-  objective1Png,
-  objective2Png,
-  objective3Png,
-  objective4Png,
-  objective1Ogg,
-  objective2Ogg,
-  objective3Ogg,
-  winningOgg,
+  gridPng, nanobotPng,
+  obstacle1Png, obstacle2Png, obstacle3Png, obstacle4Png,
+  objective1Png, objective2Png, objective3Png, objective4Png,
+  objective1Ogg, objective2Ogg, objective3Ogg, winningOgg,
 } from '../../assets';
 
 const objective1Sound = new Howl({ src: [objective1Ogg] });
@@ -36,21 +26,19 @@ export default class GameOut {
 
     this.currentLevel = options.startLevel;
     this.levels = options.levels;
-    this.container = options.container;
     this.setUILevel = options.setUILevel;
     this.onGameComplete = options.onGameComplete;
 
     this.renderer = new PIXI.autoDetectRenderer(this.width, this.height);
     this.loadAndSetUpSprites(() => {
-      this.container.appendChild(this.renderer.view);
       cb(this);
     });
   }
 
   loadAndSetUpSprites(cb) {
     PIXI.loader
-      .add('nanobot', nanobotPng)
       .add('grid', gridPng)
+      .add('nanobot', nanobotPng)
       .add('obstacle1', obstacle1Png)
       .add('obstacle2', obstacle2Png)
       .add('obstacle3', obstacle3Png)
