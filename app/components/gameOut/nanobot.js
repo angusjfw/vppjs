@@ -86,7 +86,9 @@ export default class Nanobot extends Sprite {
         break;
       case insts.FORWARD:
         targetPosition = this.calculateTargetPosition(
-          [insts.DOWN, insts.LEFT, insts.UP, insts.RIGHT][toDegrees(this.rotation) / 90]
+          [insts.DOWN, insts.DOWN_LEFT, insts.LEFT, insts.UP_LEFT,
+            insts.UP, insts.UP_RIGHT, insts.RIGHT, insts.DOWN_RIGHT
+          ][toDegrees(this.rotation) / 45]
         );
         break;
       default: break;
