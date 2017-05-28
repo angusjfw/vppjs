@@ -15,7 +15,7 @@ export default class VPP extends React.Component {
 
     this.startLevel = props.startLevel || startLevel;
     this.levels = Object.assign({},
-      props.levels ? props.levels : require('./assets/json/problems.json')
+      props.levels ? props.levels : require('./assets/json/free.json')
     );
     this.onGameComplete = props.onGameComplete || (() => null);
 
@@ -50,6 +50,13 @@ export default class VPP extends React.Component {
       const executor = new Executor({
         setUIExecution: (e, f, i) => this.setExecution(e, f, i),
         instructNanobot: (i, c) => gameOut.nanobot.executeInstruction(i, c),
+        isNanobotNearEdge: () => gameOut.nanobot.isNearEdge(gameOut.gridSize),
+        isNanobotNearObstacle: () => gameOut.nanobot.isNearObstacle(
+          gameOut.getObstacles(), gameOut.gridSize
+        ),
+        isNanobotFacingCrash: () => gameOut.nanobot.isFacingCrash(
+          gameOut.getObstacles(), gameOut.gridSize
+        ),
         resetSprites: gameOut.setUpSprites,
         goNextLevel: gameOut.goNextLevel
       });

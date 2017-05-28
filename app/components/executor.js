@@ -1,6 +1,7 @@
 import { Howl } from 'howler';
 
 import * as ends from '../support/endingTypes';
+import * as conds from '../support/conditionTypes';
 import { eachSync } from '../support/executionHelpers';
 import { crashOgg, cancelOgg, completeOgg } from '../assets';
 
@@ -15,6 +16,9 @@ export default class Executor {
     this.executionDepth = 0;
     this.setUIExecution = options.setUIExecution;
     this.instructNanobot = options.instructNanobot;
+    this.isNanobotNearEdge = options.isNanobotNearEdge;
+    this.isNanobotNearObstacle = options.isNanobotNearObstacle;
+    this.isNanobotFacingCrash = options.isNanobotFacingCrash;
     this.resetSprites = options.resetSprites;
     this.goNextLevel = options.goNextLevel;
   }
@@ -35,12 +39,29 @@ export default class Executor {
         if (this.shouldCancelExecution) { return next(ends.CANCEL); }
         this.setUIExecution(true, functionName, i);
 
+        if (instruction.substr(0, 4) === conds.base) {
+          return this.evaluateCondition(instruction) ? next() : next(null, true);
+        }
+
         if (gameFunctions[instruction]) {
           return this.executeFunction(instruction, gameFunctions, next);
         }
 
         return this.instructNanobot(instruction, next);
       }, handleExecutionEnd);
+    }
+  }
+
+  evaluateCondition(condition) {
+    switch (condition.split('_')[1]) {
+      case conds.WALL:
+        return this.isNanobotNearEdge();
+      case conds.OBS:
+        return this.isNanobotNearObstacle();
+      case conds.FACE:
+        return this.isNanobotFacingCrash();
+      default:
+        return true;
     }
   }
 
@@ -54,7 +75,7 @@ export default class Executor {
       case ends.COMPLETE:
         this.goNextLevel();
         completeSound.play(); break;
-      default: break;
+      default:
     }
     this.resetExecution();
   }

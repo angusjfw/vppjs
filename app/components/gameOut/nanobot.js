@@ -94,25 +94,33 @@ export default class Nanobot extends Sprite {
     return targetPosition;
   }
 
-  hasCrashed(obstacles) {
-    return (this.isTouchingObstacle(obstacles) || this.isTouchingEdge());
+  hasCrashed(obstacles, sprite = this) {
+    return (
+      this.isNearObstacle(obstacles, this.gridSize / 3, sprite) ||
+      this.isNearEdge(0, sprite)
+    );
   }
 
-  isTouchingObstacle(obstacles) {
+  isNearObstacle(obstacles, offset = 0, sprite = this) {
     let hit = false;
     obstacles.forEach((obs) => {
-      if (hitTestRectangle(this, obs, this.gridSize / 3)) { hit = true; }
+      if (hitTestRectangle(sprite, obs, offset)) { hit = true; }
     });
     return hit;
   }
 
-  isTouchingEdge() {
+  isNearEdge(offset = 0, sprite = this) {
     return (
-      this.position.x <= 0 ||
-      this.position.x >= this.gridSize * 10 ||
-      this.position.y <= 0 ||
-      this.position.y >= this.gridSize * 10
+      sprite.position.x <= 0 + offset ||
+      sprite.position.x >= (this.gridSize * 10) - offset ||
+      sprite.position.y <= 0 + offset ||
+      sprite.position.y >= (this.gridSize * 10) - offset
     );
+  }
+
+  isFacingCrash(obstacles) {
+    const forwardSprite = { ...this, position: this.calculateTargetPosition(insts.FORWARD) };
+    return this.hasCrashed(obstacles, forwardSprite);
   }
 
   step(targetPosition) {

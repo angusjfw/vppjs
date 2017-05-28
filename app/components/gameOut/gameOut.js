@@ -143,4 +143,6 @@ export default class GameOut {
       requestAnimationFrame(() => this.moveNanobot(targetPosition, cb));
     }
   }
+
+  getObstacles = () => this.obstacles;
 }
