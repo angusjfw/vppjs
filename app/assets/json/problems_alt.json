@@ -1,6 +1,6 @@
 {
   "1": {
-    "instructionSet": ["NOP", "TURN_ANTICLOCK", "TURN_CLOCK", "FORWARD"],
+    "instructionSet": ["NOP", "FORWARD", "TURN_CLOCK", "TURN_ANTICLOCK"],
     "functions": {
       "MAIN": ["NOP", "NOP", "NOP", "NOP"]
     },
@@ -18,7 +18,7 @@
     ]
   },
   "2": {
-    "instructionSet": ["NOP", "TURN_ANTICLOCK", "TURN_CLOCK", "FORWARD"],
+    "instructionSet": ["NOP",  "FORWARD", "TURN_CLOCK", "TURN_ANTICLOCK"],
     "functions": {
       "MAIN": ["NOP", "NOP", "NOP"],
       "A": ["NOP", "NOP", "NOP", "NOP"],

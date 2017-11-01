@@ -21,6 +21,8 @@ import DOWN from './images/squares/DOWN.png';
 import DOWN_ACTIVE from './images/squares/DOWN_ACTIVE.png';
 import E from './images/squares/E.png';
 import F from './images/squares/F.png';
+import FORWARD from './images/squares/FORWARD.png';
+import FORWARD_ACTIVE from './images/squares/FORWARD_ACTIVE.png';
 import G from './images/squares/G.png';
 import LEFT from './images/squares/LEFT.png';
 import LEFT_ACTIVE from './images/squares/LEFT_ACTIVE.png';
@@ -28,6 +30,10 @@ import MAIN from './images/squares/MAIN.png';
 import NOP from './images/squares/NOP.png';
 import RIGHT from './images/squares/RIGHT.png';
 import RIGHT_ACTIVE from './images/squares/RIGHT_ACTIVE.png';
+import TURN_ANTICLOCK from './images/squares/TURN_ANTICLOCK.png';
+import TURN_ANTICLOCK_ACTIVE from './images/squares/TURN_ANTICLOCK_ACTIVE.png';
+import TURN_CLOCK from './images/squares/TURN_CLOCK.png';
+import TURN_CLOCK_ACTIVE from './images/squares/TURN_CLOCK_ACTIVE.png';
 import UP from './images/squares/UP.png';
 import UP_ACTIVE from './images/squares/UP_ACTIVE.png';
 
@@ -60,6 +66,8 @@ export {
   DOWN_ACTIVE,
   E,
   F,
+  FORWARD,
+  FORWARD_ACTIVE,
   G,
   LEFT,
   LEFT_ACTIVE,
@@ -67,6 +75,10 @@ export {
   NOP,
   RIGHT,
   RIGHT_ACTIVE,
+  TURN_ANTICLOCK,
+  TURN_ANTICLOCK_ACTIVE,
+  TURN_CLOCK,
+  TURN_CLOCK_ACTIVE,
   UP,
   UP_ACTIVE,
   cancelOgg,
