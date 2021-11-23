@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from 'react-dom';
 import VPP from './VPP';
-import './assets/sass/vpp.scss';
+import './assets/css/vpp.css';
 import problems from './assets/json/problems_alt.json';
 
 const vppContainerElement = document.getElementById('vpp');

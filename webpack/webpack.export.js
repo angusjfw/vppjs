@@ -30,7 +30,6 @@ module.exports = {
       },
       { test: /\.json$/, loader: 'json-loader', },
       { test: /\.css$/, loaders: ['style', 'css'], },
-      { test: /\.scss$/, loaders: ['style', 'css', 'sass'] },
       { test: /\.(jpe?g|png|gif|ogg)$/i, loader: 'url-loader?', },
       { test: /\.svg$/, loader: 'url-loader?mimetype=image/svg+xml&name=public/fonts/[name].[ext]' },
       { test: /\.woff$/, loader: 'url-loader?mimetype=application/font-woff&name=public/fonts/[name].[ext]' },

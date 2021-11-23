@@ -18,7 +18,6 @@ module.exports = {
       },
       { test: /\.json$/, loader: 'json-loader', },
       { test: /\.css$/, loaders: ['style', 'css'], },
-      { test: /\.scss$/, loaders: ['style', 'css', 'sass?sourceMap'] },
       { test: /\.(jpe?g|png|gif|ogg)$/i, loader: 'url-loader?limit=8192', },
       { test: /\.svg$/, loader: 'url-loader?limit=65000&mimetype=image/svg+xml&name=public/fonts/[name].[ext]' },
       { test: /\.woff$/, loader: 'url-loader?limit=65000&mimetype=application/font-woff&name=public/fonts/[name].[ext]' },
